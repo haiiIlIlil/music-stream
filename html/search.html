@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tìm kiếm - MusicStream</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/search-page.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+    <header class="search-header">
+        <a href="index.html" class="logo">MusicStream</a>
+
+        <form id="searchForm" class="search-container">
+            <i class="fas fa-search"></i>
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search songs, artists..."
+                autocomplete="off"
+            >
+
+            <button type="submit">
+                Search
+            </button>
+        </form>
+
+        <a href="index.html" class="back-home">
+            <i class="fas fa-home"></i>
+            Home
+        </a>
+    </header>
+
+    <main class="search-page">
+
+        <div class="search-heading">
+            <h1>Search Results</h1>
+            <p id="searchDescription">Đang tìm kiếm...</p>
+        </div>
+
+        <div id="searchResults" class="search-results-grid">
+            <p class="search-loading">Đang tải kết quả...</p>
+        </div>
+
+    </main>
+
+    <script type="module" src="../js/search-page.js"></script>
+
+</body>
+</html>

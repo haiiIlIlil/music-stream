@@ -1,0 +1,420 @@
+
+/* ==============================
+   MUSICSTREAM - AUTH PAGE
+============================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body.auth-page {
+    min-height: 100vh;
+    background: #0e0e13;
+    color: #fff;
+    font-family: -apple-system, BlinkMacSystemFont,
+        'Segoe UI', Roboto, sans-serif;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 30px 16px;
+}
+
+/* AUTH CONTAINER */
+
+.auth-container {
+    width: 100%;
+    max-width: 440px;
+}
+
+/* AUTH BOX */
+
+.auth-box {
+    width: 100%;
+    padding: 38px;
+    background: #191920;
+    border: 1px solid #30303a;
+    border-radius: 20px;
+
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.35);
+
+    animation: authSlideUp 0.4s ease;
+}
+
+@keyframes authSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* LOGO */
+
+.auth-logo {
+    display: block;
+    text-align: center;
+
+    font-size: 30px;
+    font-weight: 800;
+
+    background: linear-gradient(
+        135deg,
+        #a970ff,
+        #e0b3ff
+    );
+
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+
+    text-decoration: none;
+    margin-bottom: 32px;
+}
+
+/* SOCIAL LOGIN */
+
+.social-login {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.social-btn {
+    width: 100%;
+    min-height: 46px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    padding: 12px 16px;
+
+    border: 1px solid #41414d;
+    border-radius: 30px;
+
+    background: #24242d;
+    color: white;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.social-btn i {
+    font-size: 17px;
+}
+
+.social-btn:hover {
+    background: #30303c;
+    border-color: #a970ff;
+    transform: translateY(-2px);
+}
+
+.social-btn.facebook:hover {
+    background: #1877f2;
+}
+
+.social-btn.google:hover {
+    background: #db4437;
+}
+
+.social-btn.apple:hover {
+    background: #000;
+}
+
+/* DIVIDER */
+
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    margin: 25px 0;
+
+    color: #888;
+    font-size: 13px;
+}
+
+.divider::before,
+.divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #383842;
+}
+
+/* FORM */
+
+.auth-form .form-group {
+    margin-bottom: 20px;
+}
+
+.auth-form .form-group label {
+    display: block;
+    margin-bottom: 9px;
+
+    color: #ddd;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* Chỉ áp dụng cho input thông thường */
+
+.auth-form .form-group input {
+    display: block;
+    width: 100%;
+
+    padding: 13px 15px;
+
+    background: #24242d;
+    border: 1px solid #41414d;
+    border-radius: 10px;
+
+    color: white;
+    font-size: 14px;
+
+    outline: none;
+    transition: 0.2s;
+}
+
+.auth-form .form-group input:focus {
+    border-color: #a970ff;
+    box-shadow: 0 0 0 3px rgba(169, 112, 255, 0.15);
+}
+
+/* FORM OPTIONS */
+
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.checkbox {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    color: #aaa;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.checkbox input[type="checkbox"] {
+    width: 15px;
+    height: 15px;
+    margin: 0;
+    accent-color: #a970ff;
+    cursor: pointer;
+}
+
+.forgot-password {
+    color: #bd91ff;
+    font-size: 13px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.forgot-password:hover,
+.auth-switch a:hover,
+.terms a:hover {
+    color: #d3b5ff;
+    text-decoration: underline;
+}
+
+/* LOGIN BUTTON */
+
+.auth-btn {
+    width: 100%;
+    padding: 14px;
+
+    border: none;
+    border-radius: 30px;
+
+    background: #a970ff;
+    color: white;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.auth-btn:hover {
+    background: #bd91ff;
+    box-shadow: 0 5px 20px rgba(169, 112, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+/* SWITCH LOGIN / REGISTER */
+
+.auth-switch {
+    margin-top: 24px;
+
+    color: #aaa;
+    font-size: 14px;
+    text-align: center;
+}
+
+.auth-switch a {
+    color: #bd91ff;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* TERMS */
+
+.terms {
+    margin-top: 22px;
+
+    color: #888;
+    font-size: 12px;
+    line-height: 1.7;
+    text-align: center;
+}
+
+.terms a {
+    color: #bd91ff;
+    text-decoration: none;
+}
+
+/* MESSAGES */
+
+.error-message {
+    color: #ff6262;
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+.success-message {
+    color: #42d994;
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 480px) {
+    body.auth-page {
+        padding: 20px 14px;
+    }
+
+    .auth-box {
+        padding: 28px 20px;
+        border-radius: 16px;
+    }
+
+    .auth-logo {
+        font-size: 26px;
+    }
+
+    .form-options {
+        flex-wrap: wrap;
+    }
+}
+
+.password-strength {
+    margin-top: 10px;
+}
+
+.strength-bars {
+    display: flex;
+    gap: 5px;
+}
+
+.strength-bars span {
+    height: 5px;
+    flex: 1;
+    background: #383838;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+#strengthText {
+    font-size: 12px;
+    color: #999;
+    margin-top: 7px;
+}
+
+/* Các mức độ */
+
+.strength-bars.weak span:nth-child(1) {
+    background: #ff4444;
+}
+
+.strength-bars.medium span:nth-child(-n+2) {
+    background: #ffb020;
+}
+
+.strength-bars.strong span:nth-child(-n+3) {
+    background: #a970ff;
+}
+
+.strength-bars.very-strong span {
+    background: #35c979;
+}
+
+.password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.password-wrapper input {
+    width: 100%;
+    height: 56px;
+    padding: 0 45px 0 15px;
+
+    background: #24242c;
+    border: 1px solid #41414d;
+    border-radius: 13px;
+
+    color: white;
+    font-size: 16px;
+
+    outline: none;
+    box-sizing: border-box;
+    transition: 0.2s;
+}
+
+.password-wrapper input:focus {
+    border-color: #a970ff;
+}
+
+.password-wrapper input::placeholder {
+    color: #999;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 12px;
+
+    background: none;
+    border: none;
+    padding: 5px;
+
+    color: #999;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.toggle-password:hover {
+    color: #a970ff;
+}

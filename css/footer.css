@@ -1,0 +1,29 @@
+
+.site-footer {
+    background: #121212;
+    border-top: 1px solid #303030;
+    margin-top: 70px;
+    padding: 40px 7% 20px;
+    color: #aaa;
+}
+
+.footer-brand h2,
+.footer-container h3 {
+    color: white;
+}
+
+.footer-brand h2 i {
+    color: #a970ff;
+}
+
+.footer-links a {
+    color: #aaa;
+}
+
+.footer-links a:hover {
+    color: #a970ff;
+}
+
+.footer-bottom {
+    border-top: 1px solid #303030;
+}

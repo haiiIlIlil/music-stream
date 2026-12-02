@@ -1,0 +1,215 @@
+.community-page {
+    width: 90%;
+    max-width: 1100px;
+    margin: 110px auto 150px;
+}
+
+.upload-section,
+.my-songs-section,
+.admin-section {
+    background: #19191f;
+    border: 1px solid #303038;
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 30px;
+}
+
+.page-heading {
+    margin-bottom: 28px;
+}
+
+.page-heading h1 {
+    color: white;
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.page-heading p {
+    color: #aaa;
+}
+
+#uploadSongForm {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.form-group label {
+    color: white;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 13px;
+    color: white;
+    background: #24242b;
+    border: 1px solid #444;
+    border-radius: 9px;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #a970ff;
+}
+
+.form-group input[type="file"] {
+    font-size: 13px;
+}
+
+.form-group small {
+    color: #999;
+}
+
+.cover-preview {
+    width: 160px;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.upload-notice {
+    grid-column: 1 / -1;
+    color: #c9a7ff;
+    background: #292139;
+    padding: 14px;
+    border-radius: 9px;
+    font-size: 13px;
+}
+
+#uploadBtn {
+    grid-column: 1 / -1;
+    padding: 14px;
+    color: white;
+    background: #9959e8;
+    border: none;
+    border-radius: 9px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#uploadBtn:hover {
+    background: #ad76f5;
+}
+
+#uploadBtn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#uploadMessage {
+    grid-column: 1 / -1;
+    color: #c9a7ff;
+}
+
+/* SONG LIST */
+
+.my-songs-section h2,
+.admin-section h2 {
+    color: white;
+    margin-bottom: 20px;
+}
+
+.uploaded-song-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 15px;
+    margin-bottom: 12px;
+    background: #222228;
+    border: 1px solid #383840;
+    border-radius: 12px;
+}
+
+.uploaded-song-card > img {
+    width: 75px;
+    height: 75px;
+    object-fit: cover;
+    border-radius: 9px;
+}
+
+.uploaded-song-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.uploaded-song-info h3 {
+    color: white;
+    font-size: 15px;
+    margin-bottom: 6px;
+}
+
+.uploaded-song-info p {
+    color: #aaa;
+    margin-bottom: 5px;
+}
+
+.uploaded-song-info small {
+    color: #888;
+}
+
+.uploaded-song-card audio {
+    width: 200px;
+    max-width: 100%;
+}
+
+.song-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.song-actions button {
+    padding: 8px 12px;
+    color: white;
+    background: #38313f;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.song-actions .approve-btn {
+    background: #287d50;
+}
+
+.song-actions .reject-btn {
+    background: #943d49;
+}
+
+.song-status {
+    color: #c9a7ff;
+    font-size: 12px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+    .community-page {
+        width: 94%;
+    }
+
+    #uploadSongForm {
+        grid-template-columns: 1fr;
+    }
+
+    .uploaded-song-card {
+        flex-wrap: wrap;
+    }
+
+    .uploaded-song-card audio {
+        width: 100%;
+    }
+
+    .song-actions {
+        width: 100%;
+    }
+}

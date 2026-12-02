@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - MusicStream</title>
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <h2>MusicStream</h2>
+        <p class="sidebar-label">ADMIN PANEL</p>
+
+        <a href="admin.html" class="active">Dashboard</a>
+        <a href="index.html">Trang chủ</a>
+
+        <button id="logoutBtn">Đăng xuất</button>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <h1>Dashboard</h1>
+                <p>Quản lý hệ thống MusicStream</p>
+            </div>
+
+            <div class="admin-info">
+                <span id="adminName">Admin</span>
+                <span class="admin-badge">ADMIN</span>
+            </div>
+        </header>
+
+        <section class="stats">
+            <div class="stat-card">
+                <p>Tổng người dùng</p>
+                <h2 id="totalUsers">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Tài khoản Admin</p>
+                <h2 id="totalAdmins">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Tài khoản User</p>
+                <h2 id="totalNormalUsers">0</h2>
+            </div>
+        </section>
+
+        <section class="users-section">
+            <div class="section-header">
+                <div>
+                    <h2>Quản lý người dùng</h2>
+                    <p>Danh sách tài khoản trên MusicStream</p>
+                </div>
+
+                <input
+                    type="text"
+                    id="searchUser"
+                    placeholder="Tìm username hoặc email..."
+                >
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Người dùng</th>
+                            <th>Email</th>
+                            <th>UID</th>
+                            <th>Vai trò</th>
+                            <th>Ngày tạo</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="usersTable">
+                        <tr>
+                            <td colspan="5">Đang tải dữ liệu...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <p id="adminMessage"></p>
+    </main>
+
+    <script type="module" src="/js/admin.js"></script>
+
+    <script>
+        fetch("footer.html")
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error("Không tải được footer");
+                }
+
+                return response.text();
+            })
+            .then(html => {
+                document.getElementById("footer-container").innerHTML = html;
+
+                const year = document.getElementById("footerYear");
+
+                if (year) {
+                    year.textContent = new Date().getFullYear();
+                }
+            })
+            .catch(error => console.error(error));
+    </script>
+</body>
+</html>

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Đóng góp nhạc - MusicStream</title>
+
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/add-song.css" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+
+  <body>
+    <header class="header">
+      <nav class="navbar">
+        <div class="nav-left">
+          <a href="index.html" class="logo"> MusicStream </a>
+
+          <div class="search-container">
+            <i class="fas fa-search"></i>
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="Tìm kiếm bài hát, nghệ sĩ..."
+            />
+          </div>
+        </div>
+
+        <div class="nav-right">
+          <div class="nav-links">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="#" class="nav-link">Library</a>
+            <a href="#" class="nav-link" id="likedLink">Liked</a>
+          </div>
+
+          <div class="auth-buttons" id="authButtons">
+            <a href="login.html" class="btn btn-login">Đăng nhập</a>
+            <a href="register.html" class="btn btn-register">Đăng ký</a>
+          </div>
+
+          <div class="user-menu" id="userMenu" hidden>
+            <span id="username"></span>
+
+            <div class="dropdown">
+              <button class="dropdown-btn" aria-label="Tài khoản">
+                <i class="fas fa-user-circle"></i>
+              </button>
+
+              <div class="dropdown-content">
+                <a href="profile.html">
+                  <i class="fas fa-user"></i>
+                  Hồ sơ cá nhân
+                </a>
+
+                <a href="#" id="logoutBtn">
+                  <i class="fas fa-sign-out-alt"></i>
+                  Đăng xuất
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="community-page">
+      <section class="upload-section">
+        <div class="page-heading">
+          <h1><i class="fas fa-cloud-upload-alt"></i> Đóng góp nhạc</h1>
+          <p>Chia sẻ âm nhạc của bạn với cộng đồng MusicStream.</p>
+        </div>
+
+        <form id="uploadSongForm">
+          <div class="form-group">
+            <label for="songTitle">Tên bài hát *</label>
+            <input type="text" id="songTitle" required maxlength="100" />
+          </div>
+
+          <div class="form-group">
+            <label for="songArtist">Nghệ sĩ *</label>
+            <input type="text" id="songArtist" required maxlength="100" />
+          </div>
+
+          <div class="form-group">
+            <label for="songAlbum">Album</label>
+            <input type="text" id="songAlbum" maxlength="100" />
+          </div>
+
+          <div class="form-group">
+            <label for="songGenre">Thể loại</label>
+            <select id="songGenre">
+              <option value="">Chọn thể loại</option>
+              <option>Pop</option>
+              <option>Rock</option>
+              <option>Hip Hop</option>
+              <option>R&B</option>
+              <option>Jazz</option>
+              <option>Electronic</option>
+              <option>Classical</option>
+              <option>Indie</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="audioFile">File nhạc *</label>
+            <input
+              type="file"
+              id="audioFile"
+              accept=".mp3,.m4a,.wav,.ogg,.aac"
+              required
+            />
+            <small>MP3, M4A, WAV, OGG, AAC - tối đa 25MB.</small>
+          </div>
+
+          <div class="form-group">
+            <label for="coverFile">Ảnh bìa *</label>
+            <input
+              type="file"
+              id="coverFile"
+              accept="image/jpeg,image/png,image/webp"
+              required
+            />
+
+            <img
+              id="coverPreview"
+              class="cover-preview"
+              src="https://placehold.co/300x300?text=Cover"
+              alt="Cover preview"
+            />
+
+            <small>JPG, PNG, WEBP - tối đa 5MB.</small>
+          </div>
+
+          <p class="upload-notice">
+            Bài hát do User đóng góp sẽ cần Admin duyệt trước khi xuất hiện công
+            khai.
+          </p>
+
+          <button type="submit" id="uploadBtn">
+            <i class="fas fa-upload"></i>
+            Đăng bài hát
+          </button>
+
+          <p id="uploadMessage"></p>
+        </form>
+      </section>
+
+      <section class="my-songs-section">
+        <h2>Bài hát của tôi</h2>
+        <div id="mySongsList"></div>
+      </section>
+
+      <section id="adminSection" class="admin-section" hidden>
+        <div class="admin-header">
+          <div>
+            <span class="admin-label">
+              <i class="fas fa-shield-alt"></i>
+              ADMIN PANEL
+            </span>
+
+            <h2>Quản lý bài hát</h2>
+
+            <p>Kiểm duyệt các bài hát do cộng đồng đóng góp.</p>
+          </div>
+
+          <button id="refreshPendingBtn" class="refresh-btn">
+            <i class="fas fa-sync-alt"></i>
+            Làm mới
+          </button>
+        </div>
+
+        <div class="admin-stats">
+          <div class="admin-stat-card">
+            <i class="fas fa-clock"></i>
+
+            <div>
+              <span id="pendingCount">0</span>
+              <p>Bài hát chờ duyệt</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="pending-header">
+          <h3>
+            <i class="fas fa-music"></i>
+            Danh sách chờ kiểm duyệt
+          </h3>
+        </div>
+
+        <div id="pendingSongsList" class="pending-songs-list">
+          <p>Đang tải danh sách...</p>
+        </div>
+      </section>
+      <section class="admin-section" id="adminSection" hidden>
+        <h2><i class="fas fa-shield-alt"></i> Kiểm duyệt bài hát</h2>
+        <div id="pendingSongsList"></div>
+      </section>
+    </main>
+
+    <script type="module" src="../js/add-song.js"></script>
+    <script type="module" src="/js/home-auth.js"></script>
+
+    <script>
+        fetch("footer.html")
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error("Không tải được footer");
+                }
+
+                return response.text();
+            })
+            .then(html => {
+                document.getElementById("footer-container").innerHTML = html;
+
+                const year = document.getElementById("footerYear");
+
+                if (year) {
+                    year.textContent = new Date().getFullYear();
+                }
+            })
+            .catch(error => console.error(error));
+    </script>
+  </body>
+</html>

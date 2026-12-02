@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài hát - MusicStream</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/footer.css">
+    <link rel="stylesheet" href="/css/player.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <header class="header">
+        <nav class="navbar">
+
+            <div class="nav-left">
+                <a href="index.html" class="logo">
+                    MusicStream
+                </a>
+
+                <div class="search-container">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Tìm kiếm bài hát, nghệ sĩ...">
+                </div>
+            </div>
+
+            <div class="nav-right">
+
+                <div class="nav-links">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="#" class="nav-link">Library</a>
+                    <a href="#" class="nav-link" id="likedLink">Liked</a>
+                </div>
+
+                <div class="auth-buttons" id="authButtons">
+                    <a href="login.html" class="btn btn-login">Đăng nhập</a>
+                    <a href="register.html" class="btn btn-register">Đăng ký</a>
+                </div>
+
+                <div class="user-menu" id="userMenu" hidden>
+                    <span id="username"></span>
+
+                    <div class="dropdown">
+                        <button class="dropdown-btn" aria-label="Tài khoản">
+                            <i class="fas fa-user-circle"></i>
+                        </button>
+
+                        <div class="dropdown-content">
+                            <a href="profile.html">
+                                <i class="fas fa-user"></i>
+                                Hồ sơ cá nhân
+                            </a>
+
+                            <a href="#" id="logoutBtn">
+                                <i class="fas fa-sign-out-alt"></i>
+                                Đăng xuất
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <div class="song-detail-container">
+            <div class="song-detail-main">
+                <div class="song-detail-header">
+                    <img id="detailSongImage" src="" alt="Song cover" class="detail-song-image">
+                    <div class="detail-song-info">
+                        <h1 id="detailSongTitle"></h1>
+                        <p id="detailSongArtist"></p>
+                        <p id="detailSongGenre"></p>
+                        <p id="detailSongReleaseDate"></p>
+                        <button class="play-now-btn" id="playNowBtn">
+                            <i class="fas fa-play"></i> Phát ngay
+                        </button>
+                    </div>
+                </div>
+
+                <div class="comments-section">
+                    <h3>Bình luận</h3>
+
+                        <h4>Viết bình luận</h4>
+                        <textarea id="commentInput" maxlength="1000"
+                            placeholder="Chia sẻ cảm nhận của bạn về bài hát..."></textarea>
+
+                        <button id="submitComment" class="submit-comment">
+                            Đăng đánh giá
+                        </button>
+
+                        <p id="reviewMessage"></p>
+                    </div>
+
+                    <div class="comments-list" id="commentsList">
+                        <p>Đang tải đánh giá...</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="related-songs">
+                <h3>Bài hát liên quan</h3>
+                <div id="relatedSongsList"></div>
+            </div>
+        </div>
+    </main>
+
+    <div class="player-container" id="playerContainer">
+        <div class="player">
+            <div class="player-left">
+                <img id="currentSongImage" src="assets/images/default-album.jpg" alt="Now playing">
+                <div class="song-info">
+                    <div id="currentSongTitle">Chưa có bài hát</div>
+                    <div id="currentSongArtist"></div>
+                </div>
+                <button class="like-btn" id="likeBtn">
+                    <i class="far fa-heart"></i>
+                </button>
+            </div>
+
+            <div class="player-center">
+                <div class="player-controls">
+                    <button class="control-btn" id="shuffleBtn">
+                        <i class="fas fa-random"></i>
+                    </button>
+                    <button class="control-btn" id="prevBtn">
+                        <i class="fas fa-step-backward"></i>
+                    </button>
+                    <button class="control-btn play-btn" id="playPauseBtn">
+                        <i class="fas fa-play"></i>
+                    </button>
+                    <button class="control-btn" id="nextBtn">
+                        <i class="fas fa-step-forward"></i>
+                    </button>
+                    <button class="control-btn" id="repeatBtn">
+                        <i class="fas fa-redo"></i>
+                    </button>
+                </div>
+
+                <div class="progress-container">
+                    <span id="currentTime">0:00</span>
+                    <div class="progress-bar" id="progressBar">
+                        <div class="progress" id="progress"></div>
+                    </div>
+                    <span id="duration">0:00</span>
+                </div>
+            </div>
+
+            <div class="player-right">
+                <button class="volume-btn" id="volumeBtn">
+                    <i class="fas fa-volume-up"></i>
+                </button>
+                <input type="range" id="volumeSlider" min="0" max="1" step="0.1" value="1">
+            </div>
+        </div>
+    </div>
+
+    <audio id="audioPlayer"></audio>
+
+
+    <script src="/js/api.js"></script>
+    <script src="/js/player.js"></script>
+    <script src="/js/main.js"></script>
+    <script type="module" src="/js/community-music.js"></script>
+    <script type="module" src="/js/home-auth.js"></script>
+    <script type="module" src="/js/review.js"></script>
+</body>
+
+<div id="footer-container"></div>
+
+<script>
+    fetch("footer.html")
+        .then(response => {
+            if (!response.ok) {
+                throw new Error("Không tải được footer");
+            }
+
+            return response.text();
+        })
+        .then(html =>        {
+            document.getElementById("footer-container").innerHTML = html;
+
+            const year = document.getElementById("footerYear");
+
+            if (year) {
+                year.textContent = new Date().getFullYear();
+            }
+        })
+        .catch(error => console.error(error));
+</script>
+
+</html>

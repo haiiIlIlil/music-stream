@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hồ sơ - MusicStream</title>
+
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/footer.css" />
+    <link rel="stylesheet" href="/css/profile.css" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+
+  <body>
+    <header class="header">
+      <nav class="navbar">
+        <div class="nav-left">
+          <a href="index.html" class="logo"> MusicStream </a>
+
+          <div class="search-container">
+            <i class="fas fa-search"></i>
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="Tìm kiếm bài hát, nghệ sĩ..."
+            />
+          </div>
+        </div>
+
+        <div class="nav-right">
+          <div class="nav-links">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="#" class="nav-link">Library</a>
+            <a href="#" class="nav-link" id="likedLink">Liked</a>
+          </div>
+
+          <div class="auth-buttons" id="authButtons">
+            <a href="login.html" class="btn btn-login">Đăng nhập</a>
+            <a href="register.html" class="btn btn-register">Đăng ký</a>
+          </div>
+
+          <div class="user-menu" id="userMenu" hidden>
+            <span id="username"></span>
+
+            <div class="dropdown">
+              <button class="dropdown-btn" aria-label="Tài khoản">
+                <i class="fas fa-user-circle"></i>
+              </button>
+
+              <div class="dropdown-content">
+                <a href="profile.html">
+                  <i class="fas fa-user"></i>
+                  Hồ sơ cá nhân
+                </a>
+
+                <a href="#" id="logoutBtn">
+                  <i class="fas fa-sign-out-alt"></i>
+                  Đăng xuất
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="profile-main">
+      <div class="profile-heading">
+        <h1>Hồ sơ cá nhân</h1>
+        <p>Quản lý thông tin tài khoản MusicStream của bạn.</p>
+      </div>
+
+      <section class="profile-card">
+        <div class="profile-top">
+          <div class="avatar-wrapper">
+            <img
+              id="profileAvatar"
+              src="https://placehold.co/200x200/png?text=Avatar"
+              alt="Ảnh đại diện"
+            />
+
+            <label for="avatarInput" class="avatar-edit">
+              <i class="fas fa-camera"></i>
+            </label>
+
+            <input type="file" id="avatarInput" accept="image/*" hidden />
+          </div>
+
+          <div class="profile-user">
+            <h2 id="profileName">Đang tải...</h2>
+            <p id="profileEmail">Đang tải email...</p>
+            <span class="account-badge">
+              <i class="fas fa-check-circle"></i>
+              Thành viên MusicStream
+            </span>
+          </div>
+        </div>
+
+        <div class="profile-divider"></div>
+
+        <div class="profile-info">
+          <h3>Thông tin tài khoản</h3>
+
+          <div class="info-item">
+            <div class="info-icon">
+              <i class="fas fa-user"></i>
+            </div>
+            <div>
+              <span>Tên người dùng</span>
+              <p id="infoName">---</p>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <div class="info-icon">
+              <i class="fas fa-envelope"></i>
+            </div>
+            <div>
+              <span>Email</span>
+              <p id="infoEmail">---</p>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <div class="info-icon">
+              <i class="fas fa-fingerprint"></i>
+            </div>
+            <div>
+              <span>User ID</span>
+              <p id="infoUid">---</p>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <div class="info-icon">
+              <i class="fas fa-calendar"></i>
+            </div>
+            <div>
+              <span>Ngày tham gia</span>
+              <p id="infoDate">---</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="profile-divider"></div>
+
+        <div class="profile-stats">
+          <div class="stat-box">
+            <i class="fas fa-music"></i>
+            <h2 id="createdSongsCount">0</h2>
+            <p>Bài hát đã đăng</p>
+          </div>
+          <div class="stat-box">
+            <i class="fas fa-heart"></i>
+            <h2 id="likedCount">0</h2>
+            <p>Bài hát yêu thích</p>
+          </div>
+
+          <div class="stat-box">
+            <i class="fas fa-users"></i>
+            <h2 id="followersCount">0</h2>
+            <p>Followers</p>
+          </div>
+
+          <div class="stat-box">
+            <i class="fas fa-user-plus"></i>
+            <h2 id="followingCount">0</h2>
+            <p>Following</p>
+          </div>
+        </div>
+
+        <div id="followActions" hidden>
+          <button id="followBtn" class="follow-btn">
+            <i class="fas fa-user-plus"></i>
+            Follow
+          </button>
+        </div>
+
+        <div class="profile-divider"></div>
+
+        <div class="profile-actions">
+          <button id="editProfileBtn" class="edit-profile-btn">
+            <i class="fas fa-pen"></i>
+            Chỉnh sửa hồ sơ
+          </button>
+
+          <button id="deleteAccountBtn" class="delete-account-btn">
+            <i class="fas fa-trash-alt"></i>
+            Xóa tài khoản
+          </button>
+        </div>
+      </section>
+
+      <section class="edit-card" id="editCard" hidden>
+        <h3>Chỉnh sửa hồ sơ</h3>
+
+        <label for="editName">Tên người dùng</label>
+        <input type="text" id="editName" placeholder="Nhập tên người dùng" />
+
+        <label for="editAvatar">Đường dẫn ảnh đại diện</label>
+        <input
+          type="url"
+          id="editAvatar"
+          placeholder="https://example.com/avatar.jpg"
+        />
+
+        <div class="edit-actions">
+          <button id="cancelEditBtn" class="cancel-btn">Hủy</button>
+
+          <button id="saveProfileBtn" class="save-btn">Lưu thay đổi</button>
+        </div>
+
+        <p id="profileMessage"></p>
+      </section>
+    </main>
+
+    <div id="footer-container"></div>
+
+    <script>
+      fetch("footer.html")
+        .then((response) => {
+          if (!response.ok) {
+            throw new Error("Không tải được footer");
+          }
+
+          return response.text();
+        })
+        .then((html) => {
+          document.getElementById("footer-container").innerHTML = html;
+
+          const year = document.getElementById("footerYear");
+
+          if (year) {
+            year.textContent = new Date().getFullYear();
+          }
+        })
+        .catch((error) => console.error(error));
+    </script>
+
+    <script type="module" src="/js/profile.js"></script>
+    <script type="module" src="/js/home-auth.js"></script>
+  </body>
+</html>
