@@ -326,51 +326,51 @@ if (loginForm) {
     });
 }
 
-// async function loginWithGoogle() {
-//     const form = loginForm || registerForm;
+async function loginWithGoogle() {
+    const form = loginForm || registerForm;
 
-//     try {
-//         const result = await signInWithPopup(
-//             auth,
-//             googleProvider
-//         );
+    try {
+        const result = await signInWithPopup(
+            auth,
+            googleProvider
+        );
 
-//         const user = result.user;
-//         const userRef = doc(db, "users", user.uid);
-//         const userDoc = await getDoc(userRef);
+        const user = result.user;
 
-//         if (!userDoc.exists()) {
-//             await setDoc(userRef, {
-//                 username: user.displayName || "Google User",
-//                 email: user.email,
-//                 photoURL: user.photoURL || "",
-//                 created_at: new Date().toISOString()
-//             });
-//         }
+        const userRef = doc(db, "users", user.uid);
+        const userDoc = await getDoc(userRef);
 
-//         window.location.href = "index.html";
+        if (!userDoc.exists()) {
+            await setDoc(userRef, {
+                username: user.displayName || "Google User",
+                email: user.email,
+                photoURL: user.photoURL || "",
+                created_at: new Date().toISOString()
+            });
+        }
 
-//     } catch (error) {
-//         if (form) {
-//             showMessage(form, getErrorMessage(error));
-//         } else {
-//             alert(getErrorMessage(error));
-//         }
-//     }
-// }
+        window.location.href = "index.html";
 
-// document.querySelectorAll(".social-btn.google").forEach((button) => {
-//     button.addEventListener("click", (event) => {
-//         event.preventDefault();
-//         loginWithGoogle();
-//     });
-// });
+    } catch (error) {
+        if (form) {
+            showMessage(form, getErrorMessage(error));
+        } else {
+            alert(getErrorMessage(error));
+        }
+    }
+}
+
+document.querySelectorAll(".social-btn.google").forEach((button) => {
+    button.addEventListener("click", (event) => {
+        event.preventDefault();
+        loginWithGoogle();
+    });
+});
+
 
 document.querySelectorAll(".forgot-password").forEach((link) => {
     link.addEventListener("click", async (event) => {
         event.preventDefault();
-
-        //email
 
         const email =
             document.getElementById("email").value.trim();
