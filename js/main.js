@@ -87,22 +87,35 @@ class MusicApp {
         });
     }
 
+
     createSongCard(song) {
         const isLiked = auth.isLiked(song.id);
+
         return `
-            <div class="song-card" data-song-id="${song.id}">
-                <img src="${song.image}" alt="${song.title}">
-                <h3>${song.title}</h3>
-                <p>${song.artist}</p>
-                <div class="song-card-footer">
-                    <span class="song-duration">${this.formatDuration(song.duration)}</span>
-                    <button class="like-btn" data-song-id="${song.id}">
-                        <i class="${isLiked ? 'fas' : 'far'} fa-heart"></i>
-                    </button>
-                </div>
+        <div class="song-card" data-song-id="${song.id}">
+            <img src="${song.image}" alt="${song.title}">
+            <h3>${song.title}</h3>
+            <p>${song.artist}</p>
+
+            <div class="song-card-footer">
+                <span class="song-duration">
+                    ${this.formatDuration(song.duration)}
+                </span>
+
+                <button
+                    class="like-btn ${isLiked ? 'liked' : ''}"
+                    data-song-id="${song.id}"
+                    aria-label="${isLiked ? 'Bỏ thích' : 'Thích bài hát'}"
+                    aria-pressed="${isLiked}"
+                    type="button"
+                >
+                    <i class="fa-heart ${isLiked ? 'fas' : 'far'}"></i>
+                </button>
             </div>
-        `;
+        </div>
+    `;
     }
+
 
     formatDuration(ms) {
         if (!ms) return '0:00';
@@ -119,13 +132,30 @@ class MusicApp {
         return array;
     }
 
+
     toggleLike(songId, button) {
         const isLiked = auth.toggleLike(songId);
 
         if (button) {
-            button.innerHTML = isLiked
-                ? '<i class="fas fa-heart"></i>'
-                : '<i class="far fa-heart"></i>';
+            button.classList.toggle('liked', isLiked);
+
+            button.innerHTML = `
+            <i class="${isLiked ? 'fas' : 'far'} fa-heart"></i>
+        `;
+
+            button.setAttribute('aria-pressed', isLiked);
+            button.setAttribute(
+                'aria-label',
+                isLiked ? 'Bỏ thích' : 'Thích bài hát'
+            );
+
+            button.classList.remove('heart-pop');
+
+            void button.offsetWidth;
+
+            if (isLiked) {
+                button.classList.add('heart-pop');
+            }
         }
 
         this.loadLikedSongs().then(() => {
@@ -144,6 +174,7 @@ class MusicApp {
             }
         });
     }
+
 
     async loadLikedSongs() {
         if (!auth.isAuthenticated()) {

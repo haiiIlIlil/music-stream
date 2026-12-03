@@ -2159,3 +2159,80 @@ body {
         flex: 1;
     }
 }
+
+.song-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 12px;
+}
+
+.like-btn {
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+
+    color: #888;
+    font-size: 18px;
+
+    cursor: pointer;
+    transition:
+        color 0.2s ease,
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+.like-btn:hover {
+    color: #ff6685;
+    background: rgba(255, 77, 120, 0.10);
+    transform: scale(1.1);
+}
+
+.like-btn.liked {
+    color: #ff4d78;
+}
+
+.like-btn.liked:hover {
+    color: #ff7898;
+    background: rgba(255, 77, 120, 0.12);
+}
+
+.like-btn:active {
+    transform: scale(0.85);
+}
+
+/* Heart animation */
+
+.like-btn.heart-pop i {
+    animation: heartPop 0.35s ease;
+}
+
+@keyframes heartPop {
+    0% {
+        transform: scale(1);
+    }
+
+    45% {
+        transform: scale(1.45);
+    }
+
+    75% {
+        transform: scale(0.9);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.like-btn:focus-visible {
+    outline: 2px solid #ff4d78;
+    outline-offset: 3px;
+}
