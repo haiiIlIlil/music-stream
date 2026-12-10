@@ -148,13 +148,6 @@ function setupSubmitButton() {
 
         const content = commentInput.value.trim();
 
-        if (!content) {
-            reviewMessage.textContent =
-                "Hãy nhập bình luận hoặc chọn số sao.";
-
-            return;
-        }
-
         if (content.length > 1000) {
             reviewMessage.textContent =
                 "Bình luận không được vượt quá 1000 ký tự.";
