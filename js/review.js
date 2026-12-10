@@ -177,7 +177,6 @@ function setupSubmitButton() {
 
         try {
 
-            // 1. Tạo bình luận mới
             if (content) {
                 await addDoc(
                     collection(db, "songs", songId, "comments"),
@@ -190,12 +189,7 @@ function setupSubmitButton() {
                     }
                 );
             }
-
-            // 2. Lưu hoặc cập nhật đánh giá sao
-            // Mỗi User chỉ có một document review
-            if (selectedRating >= 1 && selectedRating <= 5) {
-
-                const reviewRef = doc(
+            const reviewRef = doc(
                     db,
                     "songs",
                     songId,
@@ -207,7 +201,6 @@ function setupSubmitButton() {
                     authorUid: userId,
                     authorName: username,
                     avatar: avatar,
-                    rating: selectedRating,
                     updatedAt: serverTimestamp()
                 };
 
@@ -216,10 +209,6 @@ function setupSubmitButton() {
                     reviewData,
                     { merge: true }
                 );
-
-                ratingMessage.textContent =
-                    `Bạn đã đánh giá ${selectedRating}/5 sao.`;
-            }
 
             commentInput.value = "";
             reviewMessage.textContent =
@@ -238,15 +227,9 @@ function setupSubmitButton() {
     });
 }
 
-// ==============================
-// RENDER COMMENTS
-// ==============================
-
 function renderComments() {
     commentsList.innerHTML = "";
 
-    // Hiển thị bình luận mới và bình luận cũ
-    // Bình luận cũ trước đây được lưu trong reviews
     const oldComments = reviewsCache
         .filter(review => review.content)
         .map(review => ({
@@ -278,7 +261,6 @@ function renderComments() {
         const item = document.createElement("div");
         item.className = "comment";
 
-        // Header
         const header = document.createElement("div");
         header.className = "comment-header";
 
@@ -312,14 +294,12 @@ function renderComments() {
         userInfo.append(avatar, name);
         header.append(userInfo, date);
 
-        // Content
         const content = document.createElement("p");
         content.className = "comment-content";
         content.textContent = comment.content || "";
 
         item.append(header, content);
 
-        // Chỉ chủ sở hữu được xóa bình luận mới
         if (
             currentUser &&
             currentUser.uid === comment.authorUid &&
