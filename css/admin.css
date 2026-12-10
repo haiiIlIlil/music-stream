@@ -1,0 +1,323 @@
+
+.admin-page {
+    min-height: 100vh;
+    background: #121212;
+    color: #fff;
+}
+
+.admin-container {
+    width: min(1200px, 94%);
+    margin: 40px auto;
+}
+
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.admin-label {
+    color: #a970ff;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.admin-header h1 {
+    font-size: 32px;
+    margin: 12px 0;
+}
+
+.admin-header p,
+.admin-stat-card p {
+    color: #aaa;
+}
+
+.admin-header-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.admin-home-btn,
+.refresh-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 13px 18px;
+    border-radius: 10px;
+    background: #25252e;
+    border: 1px solid #41414c;
+    color: #fff;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.refresh-btn:hover,
+.admin-home-btn:hover {
+    background: #343440;
+}
+
+.refresh-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.admin-stats {
+    margin-bottom: 40px;
+}
+
+.admin-stat-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    width: fit-content;
+    min-width: 275px;
+    padding: 24px;
+    background: #22222c;
+    border: 1px solid #383844;
+    border-radius: 15px;
+}
+
+.stat-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    background: #a970ff;
+    color: #17121f;
+    border-radius: 50%;
+    font-size: 21px;
+}
+
+.admin-stat-card h2 {
+    font-size: 28px;
+    margin: 0 0 5px;
+}
+
+.admin-stat-card p {
+    margin: 0;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.section-heading h2 {
+    font-size: 22px;
+}
+
+.section-heading h2 i {
+    color: #a970ff;
+    margin-right: 8px;
+}
+
+#listStatus {
+    color: #aaa;
+    font-size: 14px;
+}
+
+.pending-songs-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.pending-song-card {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding: 20px;
+    background: #1d1d25;
+    border: 1px solid #383844;
+    border-radius: 15px;
+}
+
+.pending-song-cover {
+    width: 125px;
+    height: 125px;
+    object-fit: cover;
+    border-radius: 10px;
+    background: #292933;
+    flex-shrink: 0;
+}
+
+.pending-song-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.pending-song-info h3 {
+    font-size: 20px;
+    margin: 0 0 10px;
+    overflow-wrap: anywhere;
+}
+
+.song-artist {
+    color: #c6a5ff;
+    margin: 0 0 12px;
+}
+
+.song-metadata {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    color: #aaa;
+    font-size: 13px;
+}
+
+.song-owner,
+.song-date {
+    color: #999;
+    font-size: 13px;
+    margin: 10px 0 0;
+}
+
+.song-owner strong {
+    color: #ddd;
+}
+
+.pending-badge {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 6px 10px;
+    background: #3a3020;
+    color: #ffc66d;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.song-admin-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 115px;
+}
+
+.song-admin-actions button {
+    padding: 11px 15px;
+    border: none;
+    border-radius: 8px;
+    color: #fff;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.song-admin-actions button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.approve-btn {
+    background: #238b58;
+}
+
+.approve-btn:hover {
+    background: #2ca96c;
+}
+
+.reject-btn {
+    background: #a83c4b;
+}
+
+.reject-btn:hover {
+    background: #c94b5b;
+}
+
+.empty-state,
+.loading-state {
+    padding: 55px 20px;
+    text-align: center;
+    color: #aaa;
+    background: #1d1d25;
+    border: 1px solid #383844;
+    border-radius: 15px;
+}
+
+.empty-state i {
+    color: #a970ff;
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.empty-state h3 {
+    color: #fff;
+}
+
+.admin-message {
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    border-radius: 9px;
+    background: #3a2529;
+    color: #ffb4bd;
+}
+
+.admin-message.success {
+    background: #20382c;
+    color: #9be4b9;
+}
+
+@media (max-width: 700px) {
+    .admin-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .admin-header-actions {
+        width: 100%;
+    }
+
+    .admin-header-actions > * {
+        flex: 1;
+    }
+
+    .pending-song-card {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .pending-song-cover {
+        width: 95px;
+        height: 95px;
+    }
+
+    .pending-song-info {
+        width: calc(100% - 120px);
+    }
+
+    .song-admin-actions {
+        width: 100%;
+        flex-direction: row;
+    }
+
+    .song-admin-actions button {
+        flex: 1;
+    }
+}
+
+@media (max-width: 450px) {
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .pending-song-cover {
+        width: 75px;
+        height: 75px;
+    }
+
+    .pending-song-info {
+        width: calc(100% - 100px);
+    }
+
+    .pending-song-info h3 {
+        font-size: 16px;
+    }
+}
