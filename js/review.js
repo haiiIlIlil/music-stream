@@ -213,12 +213,6 @@ function setupSubmitButton() {
             reviewMessage.textContent =
                 "Đã gửi thành công!";
 
-        } catch (error) {
-            console.error("Lỗi gửi bình luận:", error);
-
-            reviewMessage.textContent =
-                "Không thể gửi: " + error.message;
-
         } finally {
             submitBtn.disabled = false;
             submitBtn.textContent = "Gửi bình luận";
