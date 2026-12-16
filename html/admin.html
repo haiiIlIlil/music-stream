@@ -4,109 +4,187 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Dashboard - MusicStream</title>
+
     <link rel="stylesheet" href="../css/admin.css">
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
+
 <body>
 
-    <aside class="sidebar">
-        <h2>MusicStream</h2>
-        <p class="sidebar-label">ADMIN PANEL</p>
+<div class="admin-layout">
 
-        <a href="admin.html" class="active">Dashboard</a>
-        <a href="index.html">Trang chủ</a>
+    <!-- SIDEBAR -->
+    <aside class="admin-sidebar">
+        <a href="index.html" class="admin-logo">
+            MusicStream
+        </a>
 
-        <button id="logoutBtn">Đăng xuất</button>
-    </aside>
+        <div class="sidebar-label">ADMIN PANEL</div>
 
-    <main class="main-content">
-        <header class="topbar">
-            <div>
-                <h1>Dashboard</h1>
-                <p>Quản lý hệ thống MusicStream</p>
+        <nav class="admin-nav">
+            <a href="#dashboard" class="active">
+                Dashboard
+            </a>
+
+            <a href="#users">
+                Người dùng
+            </a>
+
+            <a href="index.html">
+                Trang chủ
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-admin">
+                <div class="admin-avatar">
+                    <i class="fas fa-user-shield"></i>
+                </div>
+
+                <div>
+                    <strong id="adminName">Admin</strong>
+                    <span>Administrator</span>
+                </div>
             </div>
 
-            <div class="admin-info">
-                <span id="adminName">Admin</span>
-                <span class="admin-badge">ADMIN</span>
+            <button id="logoutBtn" class="logout-btn">
+                <i class="fas fa-right-from-bracket"></i>
+                Đăng xuất
+            </button>
+        </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="admin-main">
+
+        <header class="admin-topbar">
+            <div>
+                <span class="breadcrumb">MusicStream / Admin</span>
+                <h1>Dashboard</h1>
+                <p>Quản lý và theo dõi hệ thống MusicStream.</p>
+            </div>
+
+            <div class="topbar-status">
+                <span class="status-dot"></span>
+                System Online
             </div>
         </header>
 
-        <section class="stats">
-            <div class="stat-card">
-                <p>Tổng người dùng</p>
-                <h2 id="totalUsers">0</h2>
+        <!-- DASHBOARD -->
+        <section id="dashboard">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Tổng quan</h2>
+                    <p>Tình hình hoạt động của hệ thống</p>
+                </div>
             </div>
 
-            <div class="stat-card">
-                <p>Tài khoản Admin</p>
-                <h2 id="totalAdmins">0</h2>
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon purple">
+                        <i class="fas fa-users"></i>
+                    </div>
+
+                    <p>Tổng người dùng</p>
+                    <h2 id="totalUsers">0</h2>
+                    <span>Tài khoản trên hệ thống</span>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+
+                    <p>Tài khoản Admin</p>
+                    <h2 id="totalAdmins">0</h2>
+                    <span>Quản trị viên</span>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">
+                        <i class="fas fa-user"></i>
+                    </div>
+
+                    <p>Tài khoản User</p>
+                    <h2 id="totalNormalUsers">0</h2>
+                    <span>Người dùng thông thường</span>
+                </div>
             </div>
 
-            <div class="stat-card">
-                <p>Tài khoản User</p>
-                <h2 id="totalNormalUsers">0</h2>
-            </div>
         </section>
 
-        <section class="users-section">
-            <div class="section-header">
+        <!-- USERS -->
+        <section id="users" class="users-section">
+
+            <div class="section-heading">
                 <div>
                     <h2>Quản lý người dùng</h2>
                     <p>Danh sách tài khoản trên MusicStream</p>
                 </div>
 
-                <input
-                    type="text"
-                    id="searchUser"
-                    placeholder="Tìm username hoặc email..."
-                >
+                <span class="total-label">
+                    <i class="fas fa-users"></i>
+                    <span id="userCount">0</span> tài khoản
+                </span>
             </div>
 
-            <div class="table-container">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Người dùng</th>
-                            <th>Email</th>
-                            <th>UID</th>
-                            <th>Vai trò</th>
-                            <th>Ngày tạo</th>
-                        </tr>
-                    </thead>
+            <div class="users-panel">
 
-                    <tbody id="usersTable">
-                        <tr>
-                            <td colspan="5">Đang tải dữ liệu...</td>
-                        </tr>
-                    </tbody>
-                </table>
+                <div class="users-toolbar">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input
+                            type="text"
+                            id="searchUser"
+                            placeholder="Tìm username, email hoặc UID..."
+                        >
+                    </div>
+
+                    <button id="refreshUsers" class="refresh-btn">
+                        <i class="fas fa-rotate"></i>
+                        Làm mới
+                    </button>
+                </div>
+
+                <div class="table-container">
+                    <table class="users-table">
+                        <thead>
+                            <tr>
+                                <th>NGƯỜI DÙNG</th>
+                                <th>EMAIL</th>
+                                <th>UID</th>
+                                <th>VAI TRÒ</th>
+                                <th>NGÀY TẠO</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="usersTable">
+                            <tr>
+                                <td colspan="5" class="loading-cell">
+                                    <i class="fas fa-spinner fa-spin"></i>
+                                    Đang tải dữ liệu...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="adminMessage" class="admin-message"></div>
+
             </div>
         </section>
 
-        <p id="adminMessage"></p>
+        <footer class="admin-footer">
+            MusicStream Admin Panel © 2026
+        </footer>
+
     </main>
+</div>
 
-    <script type="module" src="../js/admin.js"></script>
+<script type="module" src="../js/admin.js"></script>
 
-    <script>
-        fetch("footer.html")
-            .then(response => {
-                if (!response.ok) {
-                    throw new Error("Không tải được footer");
-                }
-
-                return response.text();
-            })
-            .then(html => {
-                document.getElementById("footer-container").innerHTML = html;
-
-                const year = document.getElementById("footerYear");
-
-                if (year) {
-                    year.textContent = new Date().getFullYear();
-                }
-            })
-            .catch(error => console.error(error));
-    </script>
 </body>
 </html>

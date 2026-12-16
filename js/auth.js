@@ -231,7 +231,7 @@ if (registerForm) {
                 window.location.href = "login.html";
             }, 1200);
 
-        //loi
+            //loi
 
         } catch (error) {
             showMessage(
@@ -255,7 +255,7 @@ if (registerForm) {
 if (loginForm) {
     loginForm.addEventListener("submit", async (event) => {
         event.preventDefault();
-        
+
         //user + email
 
         const email =
@@ -330,6 +330,8 @@ async function loginWithGoogle() {
     const form = loginForm || registerForm;
 
     try {
+        await setPersistence(auth, browserLocalPersistence);
+
         const result = await signInWithPopup(
             auth,
             googleProvider

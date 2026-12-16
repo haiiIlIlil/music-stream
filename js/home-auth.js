@@ -31,6 +31,7 @@ const authButtons = document.getElementById("authButtons");
 const userMenu = document.getElementById("userMenu");
 const usernameElement = document.getElementById("username");
 const logoutBtn = document.getElementById("logoutBtn");
+const adminNavLink = document.getElementById("adminNavLink");
 
 function getLikesKey(uid) {
     return `likedSongs_${uid}`;
@@ -115,9 +116,12 @@ window.auth = {
     }
 };
 
+
 onAuthStateChanged(authFirebase, async (user) => {
     if (user) {
         let username = user.displayName || user.email || "Người dùng";
+        let likedSongs = [];
+        let isAdmin = false;
 
         try {
             const userDoc = await getDoc(
@@ -126,45 +130,52 @@ onAuthStateChanged(authFirebase, async (user) => {
 
             if (userDoc.exists()) {
                 const data = userDoc.data();
+
                 username = data.username || username;
+
+                likedSongs = Array.isArray(data.likedSongs)
+                    ? data.likedSongs.map(String)
+                    : [];
+
+                isAdmin = data.role === "admin";
             }
         } catch (error) {
             console.error("Không thể tải hồ sơ:", error);
-        }
-
-        const userDoc = await getDoc(doc(db, "users", user.uid));
-        let likedSongs = [];
-
-        if (userDoc.exists()) {
-            const data = userDoc.data();
-
-            username = data.username || username;
-
-            likedSongs = Array.isArray(data.likedSongs)
-                ? data.likedSongs.map(String)
-                : [];
         }
 
         window.auth.currentUser = {
             uid: user.uid,
             email: user.email,
             username,
-            likedSongs
+            likedSongs,
+            role: isAdmin ? "admin" : "user"
         };
 
         if (authButtons) authButtons.hidden = true;
         if (userMenu) userMenu.hidden = false;
-        if (usernameElement) usernameElement.textContent = username;
+
+        if (usernameElement) {
+            usernameElement.textContent = username;
+        }
+
+        if (adminNavLink) {
+            adminNavLink.hidden = !isAdmin;
+        }
 
     } else {
         window.auth.currentUser = null;
 
-        if (authButtons) authButtons.style.display = "flex";
-        if (userMenu) userMenu.style.display = "none";
+        if (authButtons) authButtons.hidden = false;
+        if (userMenu) userMenu.hidden = true;
+
+        if (adminNavLink) {
+            adminNavLink.hidden = true;
+        }
     }
 
     window.dispatchEvent(new Event("firebase-auth-ready"));
 });
+
 
 if (logoutBtn) {
     logoutBtn.addEventListener("click", async (event) => {
