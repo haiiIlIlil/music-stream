@@ -133,6 +133,7 @@ class MusicApp {
     }
 
 
+
     toggleLike(songId, button) {
         const isLiked = auth.toggleLike(songId);
 
@@ -158,6 +159,10 @@ class MusicApp {
             }
         }
 
+        if (player.getCurrentSong()?.id == songId) {
+            player.updateLikeButton();
+        }
+
         this.loadLikedSongs().then(() => {
             const likedSection = document.querySelector('.liked-section');
 
@@ -174,6 +179,7 @@ class MusicApp {
             }
         });
     }
+
 
 
     async loadLikedSongs() {
@@ -241,18 +247,30 @@ class MusicApp {
         this.displaySongs(this.likedSongs, 'likedSongsContainer');
     }
 
+
     setupEventListeners() {
         const likeBtn = document.getElementById('likeBtn');
+
         if (likeBtn) {
             likeBtn.addEventListener('click', () => {
                 const currentSong = player.getCurrentSong();
-                if (currentSong) {
-                    this.toggleLike(currentSong.id, likeBtn);
+
+                if (!currentSong) {
+                    console.warn('Chưa có bài hát đang phát.');
+                    return;
                 }
+
+                if (!auth.isAuthenticated()) {
+                    alert('Hãy đăng nhập để yêu thích bài hát!');
+                    return;
+                }
+
+                this.toggleLike(currentSong.id, likeBtn);
             });
         }
 
         const likedLink = document.getElementById('likedLink');
+
         if (likedLink) {
             likedLink.addEventListener('click', (e) => {
                 e.preventDefault();
@@ -268,6 +286,7 @@ class MusicApp {
             });
         }
     }
+
 
     loadMoreSongs() {
         const nextSongs = this.recommendedSongs.slice(
